@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Jinjalume is an open-source Tailwind UI kit for Flask, Jinja, and Python web apps.">
+    <meta name="description" content="Jinjalume is an open-source Tailwind UI kit for Flask, Jinja, and Python web apps, with components and ready-made blocks for auth, dashboards, and messaging.">
     <meta name="theme-color" content="#f7f4ed">
     <meta property="og:title" content="Jinjalume — UI for Python apps">
-    <meta property="og:description" content="Server-rendered Tailwind UI components and application blocks for Flask, Jinja, and Python web apps.">
+    <meta property="og:description" content="Server-rendered Tailwind UI components and application blocks for Flask, Jinja, and Python web apps, now with a messenger block for chat and calls.">
     <meta property="og:url" content="https://phcodesage.github.io/jinjalume/">
     <title>Jinjalume — UI for Python apps</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@
         theme: {
           extend: {
             fontFamily: { sans: ["Inter", "Arial", "Helvetica", "sans-serif"] },
-            colors: { ink: "#111116", paper: "#f7f4ed", violet: "#7759ee", lime: "#d7ff63", lilac: "#d9d0ff" },
+            colors: { ink: "#111116", paper: "#f7f4ed", violet: "#7759ee", lime: "#d7ff63", lilac: "#d9d0ff", sky: { DEFAULT: "#0f8fe0", wash: "#e3f3fd" } },
             boxShadow: { lift: "10px 12px 0 rgba(17, 17, 22, .95)", soft: "0 16px 50px rgba(17, 17, 22, .10)" }
           }
         }
@@ -29,6 +29,26 @@
   </head>
 
   <body class="overflow-x-hidden bg-paper font-sans text-ink">
+    <svg class="hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-5 4z"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5l3 3-2 2.5a11 11 0 0 0 7.5 7.5l2.5-2 3 3-2 2.5C11 20 4 13 4 5.5z"/></symbol>
+      <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19.5c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.3 0 4 1.2 4.5 3.5"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5h4"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6.5" width="12.5" height="11" rx="2"/><path d="M15.5 10.5l5-3v9l-5-3z"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4.5L15.5 5l3.5 3.5L8.5 19z"/><path d="M13.5 7l3.5 3.5"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+      <symbol id="i-adduser" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3 19.5c.8-3.5 3.6-5 7-5 1.5 0 2.8.3 3.9.9"/><path d="M18.5 14v6M15.5 17h6"/></symbol>
+      <symbol id="i-emoji" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1.8 2 5.2 2 7 0"/><circle cx="9.3" cy="10" r=".8" fill="currentColor"/><circle cx="14.7" cy="10" r=".8" fill="currentColor"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-7.5-5.5 15.5-3-6.5z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+      <symbol id="i-hangup" viewBox="0 0 24 24"><path d="M3 13.5c5-4.5 13-4.5 18 0l-2 2.5-3.5-1.2V12a10 10 0 0 0-7 0v2.8L5 16z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18.5" cy="12" r="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    </svg>
+
     <div class="pointer-events-none fixed inset-0 z-50 opacity-[.035] noise" aria-hidden="true"></div>
 
     <header class="absolute inset-x-0 top-0 z-40 px-5 py-5 md:px-10 md:py-7">
@@ -38,16 +58,18 @@
           <span class="text-base font-semibold tracking-[-.05em] md:text-lg">Jinjalume</span>
         </a>
         <div class="hidden items-center gap-1 md:flex">
+          <a href="#messenger" class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-ink/60 transition hover:bg-ink/5 hover:text-ink">Messenger <span class="rounded-full bg-lime px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ink">New</span></a>
           <a href="#blocks" class="rounded-full px-4 py-2 text-sm font-medium text-ink/60 transition hover:bg-ink/5 hover:text-ink">UI blocks</a>
+          <a href="#start" class="rounded-full px-4 py-2 text-sm font-medium text-ink/60 transition hover:bg-ink/5 hover:text-ink">Get started</a>
           <a href="#components" class="rounded-full px-4 py-2 text-sm font-medium text-ink/60 transition hover:bg-ink/5 hover:text-ink">Components</a>
-          <a href="#principles" class="rounded-full px-4 py-2 text-sm font-medium text-ink/60 transition hover:bg-ink/5 hover:text-ink">Why Jinjalume</a>
-          <a href="#contribute" class="rounded-full px-4 py-2 text-sm font-medium text-ink/60 transition hover:bg-ink/5 hover:text-ink">Contribute</a>
           <a href="https://github.com/phcodesage/jinjalume" class="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-violet" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
         </div>
         <button type="button" data-menu-toggle class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-ink text-lg text-white md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation">☰</button>
       </nav>
       <div id="mobile-menu" data-mobile-menu class="mx-auto mt-2 hidden max-w-7xl rounded-3xl border border-ink/10 bg-white p-3 shadow-soft md:hidden">
+        <a href="#messenger" class="flex items-center justify-between rounded-2xl px-4 py-3 text-base font-semibold">Messenger <span class="rounded-full bg-lime px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">New</span></a>
         <a href="#blocks" class="block rounded-2xl px-4 py-3 text-base font-semibold">UI blocks</a>
+        <a href="#start" class="block rounded-2xl px-4 py-3 text-base font-semibold">Get started</a>
         <a href="#components" class="block rounded-2xl px-4 py-3 text-base font-semibold">Components</a>
         <a href="#principles" class="block rounded-2xl px-4 py-3 text-base font-semibold">Why Jinjalume</a>
         <a href="#contribute" class="block rounded-2xl px-4 py-3 text-base font-semibold">Contribute</a>
@@ -56,26 +78,27 @@
     </header>
 
     <main id="top">
-      <section class="relative overflow-hidden px-5 pb-24 pt-36 md:px-10 md:pb-36 md:pt-52">
+      <!-- Hero -->
+      <section class="relative overflow-hidden px-5 pb-24 pt-36 md:px-10 md:pb-32 md:pt-48">
         <div class="absolute -right-32 -top-32 h-[34rem] w-[34rem] rounded-full bg-violet/15 blur-3xl" aria-hidden="true"></div>
         <div class="absolute -bottom-48 left-1/3 h-96 w-96 rounded-full bg-lime/35 blur-3xl" aria-hidden="true"></div>
-        <div class="relative mx-auto grid max-w-7xl items-end gap-16 lg:grid-cols-[1.04fr_.96fr] lg:gap-24">
+        <div class="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
           <div>
             <div class="mb-8 flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-[.18em] text-ink/55" data-reveal>
               <span class="rounded-full border border-ink/15 px-3 py-1.5">Open source · MIT</span>
               <span class="rounded-full border border-ink/15 px-3 py-1.5">Flask + Jinja</span>
               <span class="rounded-full border border-ink/15 px-3 py-1.5">Tailwind CSS</span>
-              <span class="rounded-full border border-ink/15 bg-lime px-3 py-1.5 text-ink">Auth + dashboard blocks</span>
+              <a href="#messenger" class="rounded-full border border-ink/15 bg-lime px-3 py-1.5 text-ink transition hover:bg-ink hover:text-lime">New: messenger blocks →</a>
             </div>
             <p class="mb-7 text-sm font-medium text-violet" data-reveal>// the missing UI layer for Python’s server-rendered web</p>
-            <h1 class="max-w-4xl text-[clamp(3.7rem,8vw,8rem)] font-medium leading-[.88] tracking-[-.09em]" data-reveal>
+            <h1 class="max-w-4xl text-[clamp(3.5rem,7.4vw,7.5rem)] font-medium leading-[.88] tracking-[-.09em]" data-reveal>
               UI that speaks<br>
               <span class="inline-block bg-violet px-2 text-white">Jinja.</span>
             </h1>
-            <p class="mt-9 max-w-2xl text-lg leading-8 text-ink/65 md:text-xl md:leading-9" data-reveal data-delay="1">Reusable Tailwind components and complete application blocks for Flask and Python apps that render HTML on purpose. No SPA migration. No component compiler. Just clean macros you can drop into a template.</p>
+            <p class="mt-9 max-w-xl text-lg leading-8 text-ink/65 md:text-xl md:leading-9" data-reveal data-delay="1">Reusable Tailwind components and complete application screens for Flask apps that render HTML on purpose. Sign-in flows, an admin console, and now a full messenger with chats and calls. No SPA migration, just macros you drop into a template.</p>
             <div class="mt-9 flex flex-wrap gap-3" data-reveal data-delay="2">
-              <a href="#blocks" class="rounded-full bg-ink px-6 py-3.5 text-base font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-violet">Explore UI blocks <span aria-hidden="true">↓</span></a>
-              <a href="https://github.com/phcodesage/jinjalume" class="rounded-full border border-ink/20 bg-white/60 px-6 py-3.5 text-base font-semibold transition duration-300 hover:-translate-y-1 hover:border-ink" target="_blank" rel="noreferrer">Read the source <span aria-hidden="true">↗</span></a>
+              <a href="#messenger" class="rounded-full bg-ink px-6 py-3.5 text-base font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-violet">See the messenger <span aria-hidden="true">↓</span></a>
+              <a href="#blocks" class="rounded-full border border-ink/20 bg-white/60 px-6 py-3.5 text-base font-semibold transition duration-300 hover:-translate-y-1 hover:border-ink">Browse all blocks</a>
             </div>
             <div class="mt-5 flex flex-wrap items-center gap-3" data-reveal data-delay="2">
               <div class="flex items-center gap-3 rounded-2xl bg-ink px-4 py-3 text-sm text-white shadow-[0_4px_0_rgba(119,89,238,.85)]">
@@ -86,20 +109,46 @@
           </div>
 
           <div class="relative" data-reveal data-delay="2">
-            <div class="absolute -inset-4 rotate-3 rounded-[2rem] bg-lime"></div>
+            <div class="absolute -inset-4 rotate-2 rounded-[2rem] bg-lime" aria-hidden="true"></div>
             <div class="relative overflow-hidden rounded-[1.75rem] border border-ink/15 bg-[#19191f] shadow-lift">
-              <div class="flex items-center justify-between border-b border-white/10 px-5 py-4 text-xs text-white/45"><span>login.html</span><span class="flex gap-1.5" aria-hidden="true"><i class="h-2.5 w-2.5 rounded-full bg-red-400"></i><i class="h-2.5 w-2.5 rounded-full bg-amber-300"></i><i class="h-2.5 w-2.5 rounded-full bg-emerald-400"></i></span></div>
-              <div class="hero-login-grid bg-[#f7f4ed] p-5 sm:p-8">
-                <div class="rounded-2xl bg-white p-5 shadow-soft sm:p-7">
-                  <p class="text-[10px] font-bold uppercase tracking-[.18em] text-violet">Sign in</p>
-                  <h2 class="mt-3 text-2xl font-bold tracking-[-.05em]">Welcome back</h2>
-                  <p class="mt-2 text-xs leading-5 text-ink/55">Sign in to continue to your workspace.</p>
-                  <div class="mt-6 space-y-3"><div><p class="mb-1.5 text-[10px] font-semibold">Email address</p><div class="h-9 rounded-lg border border-ink/10 bg-paper"></div></div><div><p class="mb-1.5 text-[10px] font-semibold">Password</p><div class="h-9 rounded-lg border border-ink/10 bg-paper"></div></div></div>
-                  <div class="mt-5 h-9 rounded-lg bg-ink text-center text-xs font-semibold leading-9 text-white">Sign in</div>
-                  <p class="mt-4 text-center text-[10px] text-ink/50">New here? <span class="font-semibold text-violet">Create an account</span></p>
+              <div class="flex items-center justify-between border-b border-white/10 px-5 py-4 text-xs text-white/45"><span>messenger.html</span><span class="flex gap-1.5" aria-hidden="true"><i class="h-2.5 w-2.5 rounded-full bg-red-400"></i><i class="h-2.5 w-2.5 rounded-full bg-amber-300"></i><i class="h-2.5 w-2.5 rounded-full bg-emerald-400"></i></span></div>
+              <div class="bg-[#eef6fc] p-3 sm:p-4">
+                <div class="msg-scope msg-window msg-h-hero" role="img" aria-label="Preview of the messenger block: a chat list beside a conversation with Maya Santos">
+                  <aside class="msg-side">
+                    <div class="msg-profile"><span class="msg-av msg-av-lg" style="--av:#0f8fe0" data-status="online">AM</span><div class="min-w-0"><p class="msg-name">Alex Morgan</p><p class="msg-sub">Shipping the new release</p></div></div>
+                    <div class="msg-search"><svg class="msg-ic h-3.5 w-3.5"><use href="#i-search"/></svg>People, groups, messages</div>
+                    <div class="msg-tabs"><span class="msg-tab is-active"><svg class="msg-ic h-4 w-4"><use href="#i-chat"/></svg>Chats</span><span class="msg-tab"><svg class="msg-ic h-4 w-4"><use href="#i-phone"/></svg>Calls<b class="msg-badge">1</b></span><span class="msg-tab"><svg class="msg-ic h-4 w-4"><use href="#i-people"/></svg>Contacts</span><span class="msg-tab"><svg class="msg-ic h-4 w-4"><use href="#i-bell"/></svg>Alerts<b class="msg-badge">2</b></span></div>
+                    <p class="msg-label"><svg class="msg-ic h-3 w-3"><use href="#i-star"/></svg>Favorites</p>
+                    <div class="msg-row is-active"><span class="msg-av" style="--av:#e3603f" data-status="online">MS</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Maya Santos</span><time>6:12 AM</time></p><p class="msg-row-preview">Sounds good, call me at 7?</p></div></div>
+                    <p class="msg-label">Chats</p>
+                    <div class="msg-row is-unread"><span class="msg-av" style="--av:#8e44ad" data-status="away">DT</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Design team</span><time>5:48 AM</time></p><p class="msg-row-preview">Leo: pushed the new icons</p></div><span class="msg-count">3</span></div>
+                    <div class="msg-row"><span class="msg-av" style="--av:#c98a00" data-status="busy">JP</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Jun Perez</span><time>Yesterday</time></p><p class="msg-row-preview"><svg class="msg-ic h-3 w-3 text-[#e3242b]"><use href="#i-phone"/></svg>Missed call</p></div></div>
+                    <div class="msg-row is-unread"><span class="msg-av" style="--av:#2e7d32" data-status="online">FS</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Friday standup</span><time>Thu</time></p><p class="msg-row-preview">Ana: notes are in the doc</p></div><span class="msg-count">12</span></div>
+                    <div class="msg-row"><span class="msg-av" style="--av:#546e7a" data-status="offline">KL</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Kai Lim</span><time>Yesterday</time></p><p class="msg-row-preview">You: schema-v1.pdf</p></div></div>
+                  </aside>
+                  <div class="msg-convo">
+                    <div class="msg-head"><span class="msg-av" style="--av:#e3603f" data-status="online">MS</span><div class="min-w-0"><p class="msg-name">Maya Santos</p><p class="msg-sub">Active now</p></div><span class="msg-head-actions"><span class="msg-iconbtn"><svg class="msg-ic h-4 w-4"><use href="#i-video"/></svg></span><span class="msg-iconbtn"><svg class="msg-ic h-4 w-4"><use href="#i-phone"/></svg></span></span></div>
+                    <div class="msg-thread">
+                      <p class="msg-date">Today</p>
+                      <div class="msg-group"><span class="msg-av msg-av-sm" style="--av:#e3603f">MS</span><div class="msg-stack"><p class="msg-meta">Maya · 6:02 AM</p><p class="msg-bubble">Morning! Did the Supabase project get set up?</p></div></div>
+                      <div class="msg-group is-me"><div class="msg-stack"><p class="msg-meta">6:04 AM</p><p class="msg-bubble">Yes, users, chats and messages tables are in.</p><div class="msg-file"><span class="msg-file-type">PDF</span><span><b>schema-v1.pdf</b><br><span class="msg-sub">248 KB</span></span></div><p class="msg-seen">Seen</p></div></div>
+                      <p class="msg-call"><svg class="msg-ic h-3.5 w-3.5"><use href="#i-phone"/></svg>Call ended · 14m 22s</p>
+                      <div class="msg-group"><span class="msg-av msg-av-sm" style="--av:#e3603f">MS</span><div class="msg-stack"><p class="msg-meta">Maya · 6:12 AM</p><p class="msg-bubble">Nice. Sounds good, call me at 7?</p><span class="msg-reaction">👍 1</span></div></div>
+                    </div>
+                    <p class="msg-typing"><span class="msg-dots" aria-hidden="true"><i></i><i></i><i></i></span>Maya is typing…</p>
+                    <div class="msg-composer"><svg class="msg-ic h-4 w-4"><use href="#i-emoji"/></svg><span>Type a message</span><svg class="msg-ic ml-auto h-4 w-4"><use href="#i-image"/></svg><span class="msg-send"><svg class="msg-ic h-3.5 w-3.5"><use href="#i-send"/></svg></span></div>
+                  </div>
                 </div>
               </div>
-              <div class="flex items-center justify-between gap-4 border-t border-white/10 bg-white/[.04] px-5 py-4 text-xs text-white/45"><span>server-rendered by default</span><span class="text-lime">auth block preview</span></div>
+              <div class="flex items-center justify-between gap-4 border-t border-white/10 bg-white/[.04] px-5 py-4 text-xs text-white/45"><span>server-rendered by default</span><span class="text-lime">messenger block preview</span></div>
+            </div>
+
+            <div class="msg-scope msg-incoming absolute -bottom-12 -left-10 hidden w-60 xl:block" aria-hidden="true">
+              <p class="msg-sub">Incoming video call</p>
+              <span class="msg-av msg-av-lg mx-auto my-2.5" style="--av:#8e44ad">DT</span>
+              <p class="text-sm font-semibold">Design team</p>
+              <p class="msg-sub">Leo is calling</p>
+              <div class="mt-3 flex justify-center gap-2.5"><span class="msg-callbtn bg-[#e3242b]"><svg class="msg-ic h-4 w-4"><use href="#i-hangup"/></svg></span><span class="msg-callbtn bg-[#6bb700]"><svg class="msg-ic h-4 w-4"><use href="#i-video"/></svg></span></div>
             </div>
           </div>
         </div>
@@ -107,17 +156,179 @@
 
       <section class="border-y border-ink/15 bg-white px-5 py-10 md:px-10">
         <div class="mx-auto grid max-w-7xl grid-cols-2 gap-8 sm:grid-cols-4">
-          <div><p class="text-4xl font-semibold tracking-[-.08em]">12</p><p class="mt-2 text-sm text-ink/55">visual test cases</p></div>
+          <div><p class="text-4xl font-semibold tracking-[-.08em]">4</p><p class="mt-2 text-sm text-ink/55">application blocks</p></div>
           <div><p class="text-4xl font-semibold tracking-[-.08em]">10</p><p class="mt-2 text-sm text-ink/55">starter components</p></div>
-          <div><p class="text-4xl font-semibold tracking-[-.08em]">3</p><p class="mt-2 text-sm text-ink/55">application blocks</p></div>
+          <div><p class="text-4xl font-semibold tracking-[-.08em]">2</p><p class="mt-2 text-sm text-ink/55">themes, light and dark</p></div>
           <div><p class="text-4xl font-semibold tracking-[-.08em]">0</p><p class="mt-2 text-sm text-ink/55">frontend frameworks</p></div>
         </div>
       </section>
 
+      <!-- Messenger spotlight -->
+      <section id="messenger" class="relative overflow-hidden bg-ink px-5 py-28 text-white md:px-10 md:py-36" data-msg-showcase>
+        <div class="absolute -left-40 top-20 h-[30rem] w-[30rem] rounded-full bg-sky/30 blur-3xl" aria-hidden="true"></div>
+        <div class="absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-violet/40 blur-3xl" aria-hidden="true"></div>
+        <div class="relative mx-auto max-w-7xl">
+          <div class="grid gap-14 lg:grid-cols-[1fr_.95fr] lg:items-end">
+            <div data-reveal>
+              <p class="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[.18em] text-lime"><span class="rounded-full bg-lime px-2 py-0.5 text-[10px] text-ink">New</span>Messenger blocks</p>
+              <h2 class="mt-5 text-5xl font-medium leading-[.95] tracking-[-.08em] md:text-7xl">Chats and calls, rendered on the server.</h2>
+              <p class="mt-7 max-w-2xl text-lg leading-8 text-white/65">A complete messaging surface built from plain Jinja macros: a conversation list with presence and unread badges, a thread with files, reactions and call summaries, a composer that posts a normal form, and phone-sized screens for chat and video calls.</p>
+              <ul class="mt-8 grid gap-3 text-sm text-white/80 sm:grid-cols-2">
+                <li class="flex gap-2.5"><svg class="msg-ic mt-0.5 h-4 w-4 text-lime"><use href="#i-check"/></svg>Online, away, busy and offline presence</li>
+                <li class="flex gap-2.5"><svg class="msg-ic mt-0.5 h-4 w-4 text-lime"><use href="#i-check"/></svg>Files, reactions, seen state and call notes</li>
+                <li class="flex gap-2.5"><svg class="msg-ic mt-0.5 h-4 w-4 text-lime"><use href="#i-check"/></svg>Composer works without JavaScript</li>
+                <li class="flex gap-2.5"><svg class="msg-ic mt-0.5 h-4 w-4 text-lime"><use href="#i-check"/></svg>Desktop, mobile and call screens</li>
+              </ul>
+              <div class="mt-9 flex flex-wrap gap-3">
+                <a href="https://github.com/phcodesage/jinjalume/blob/main/docs/blocks.md#messenger" class="rounded-full bg-lime px-6 py-3.5 text-base font-semibold text-ink transition duration-300 hover:-translate-y-1 hover:bg-white" target="_blank" rel="noreferrer">Read the messenger docs <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/phcodesage/jinjalume/blob/main/jinjalume/templates/jinjalume/blocks/messenger.html" class="rounded-full border border-white/20 px-6 py-3.5 text-base font-semibold transition duration-300 hover:-translate-y-1 hover:border-lime hover:text-lime" target="_blank" rel="noreferrer">View the macros <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+
+            <div class="overflow-hidden rounded-2xl border border-white/10 bg-white/[.04]" data-reveal data-delay="1">
+              <div class="flex items-center justify-between border-b border-white/10 px-5 py-3 text-xs text-white/45"><span>templates/chat.html</span><span class="text-lime">jinja</span></div>
+              <pre class="overflow-x-auto p-5 text-[13px] leading-6 text-white/80"><code><span class="text-white/40">{%</span> <span class="text-lilac">from</span> <span class="text-lime">"jinjalume/blocks/messenger.html"</span>
+   <span class="text-lilac">import</span> messenger_shell <span class="text-white/40">%}</span>
+
+<span class="text-white/40">{{</span> messenger_shell(
+    user,
+    chats=chats,
+    contact=contact,
+    messages=messages,
+    composer_action=url_for(<span class="text-lime">"send"</span>),
+) <span class="text-white/40">}}</span></code></pre>
+              <div class="border-t border-white/10 px-5 py-4 text-xs leading-5 text-white/50">Run the demo with <code class="text-white/80">flask --app demo.app run</code> and open <code class="text-white/80">/messenger</code> and <code class="text-white/80">/messenger/mobile</code>.</div>
+            </div>
+          </div>
+
+          <div class="mt-20 flex flex-wrap items-center justify-between gap-4" data-reveal>
+            <p class="text-sm text-white/55">Same semantic tokens as the rest of the kit. Flip the preview to see dark mode.</p>
+            <div class="inline-flex rounded-full border border-white/15 bg-white/5 p-1 text-sm font-semibold" role="group" aria-label="Preview theme">
+              <button type="button" data-msg-theme-option="light" aria-pressed="true" class="msg-theme-btn rounded-full px-4 py-2">Light</button>
+              <button type="button" data-msg-theme-option="dark" aria-pressed="false" class="msg-theme-btn rounded-full px-4 py-2">Dark</button>
+            </div>
+          </div>
+
+          <div class="mt-6 overflow-hidden rounded-[1.4rem] border border-white/10 bg-[#19191f] shadow-[0_30px_80px_rgba(15,143,224,.25)]" data-reveal>
+            <div class="flex items-center justify-between border-b border-white/10 px-5 py-3.5 text-xs text-white/45"><span class="flex gap-1.5" aria-hidden="true"><i class="h-2.5 w-2.5 rounded-full bg-red-400"></i><i class="h-2.5 w-2.5 rounded-full bg-amber-300"></i><i class="h-2.5 w-2.5 rounded-full bg-emerald-400"></i></span><span>messenger_shell · desktop</span><span class="hidden sm:inline">/messenger</span></div>
+            <div class="msg-scope msg-window msg-h-showcase msg-flat" role="img" aria-label="Desktop messenger layout with conversation list, an active chat, and a message composer">
+              <aside class="msg-side msg-side-wide">
+                <div class="msg-profile"><span class="msg-av msg-av-lg" style="--av:#0f8fe0" data-status="online">AM</span><div class="min-w-0"><p class="msg-name">Alex Morgan</p><p class="msg-sub">Shipping the new release</p></div><svg class="msg-ic msg-muted ml-auto h-4 w-4"><use href="#i-more"/></svg></div>
+                <div class="msg-search"><svg class="msg-ic h-3.5 w-3.5"><use href="#i-search"/></svg>People, groups, messages</div>
+                <div class="msg-tabs"><span class="msg-tab is-active"><svg class="msg-ic h-4 w-4"><use href="#i-chat"/></svg>Chats</span><span class="msg-tab"><svg class="msg-ic h-4 w-4"><use href="#i-phone"/></svg>Calls<b class="msg-badge">1</b></span><span class="msg-tab"><svg class="msg-ic h-4 w-4"><use href="#i-people"/></svg>Contacts</span><span class="msg-tab"><svg class="msg-ic h-4 w-4"><use href="#i-bell"/></svg>Alerts<b class="msg-badge">2</b></span></div>
+                <div class="msg-pills"><span class="msg-pill"><svg class="msg-ic h-3.5 w-3.5"><use href="#i-video"/></svg>Start meeting</span><span class="msg-pill"><svg class="msg-ic h-3.5 w-3.5"><use href="#i-edit"/></svg>New chat</span></div>
+                <p class="msg-label"><svg class="msg-ic h-3 w-3"><use href="#i-star"/></svg>Favorites</p>
+                <div class="msg-row is-active"><span class="msg-av" style="--av:#e3603f" data-status="online">MS</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Maya Santos</span><time>6:12 AM</time></p><p class="msg-row-preview">Sounds good, call me at 7?</p></div></div>
+                <p class="msg-label">Chats</p>
+                <div class="msg-row is-unread"><span class="msg-av" style="--av:#8e44ad" data-status="away">DT</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Design team</span><time>5:48 AM</time></p><p class="msg-row-preview">Leo: pushed the new icons</p></div><span class="msg-count">3</span></div>
+                <div class="msg-row"><span class="msg-av" style="--av:#c98a00" data-status="busy">JP</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Jun Perez</span><time>Yesterday</time></p><p class="msg-row-preview"><svg class="msg-ic h-3 w-3 text-[#e3242b]"><use href="#i-phone"/></svg>Missed call</p></div></div>
+                <div class="msg-row"><span class="msg-av" style="--av:#546e7a" data-status="offline">KL</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Kai Lim</span><time>Yesterday</time></p><p class="msg-row-preview">You: schema-v1.pdf</p></div></div>
+                <div class="msg-row is-unread"><span class="msg-av" style="--av:#2e7d32" data-status="online">FS</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Friday standup</span><time>Thu</time></p><p class="msg-row-preview">Ana: notes are in the doc</p></div><span class="msg-count">12</span></div>
+                <div class="msg-row"><span class="msg-av" style="--av:#c2185b" data-status="offline">NO</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Nora Ocampo</span><time>Wed</time></p><p class="msg-row-preview">Thanks!</p></div></div>
+              </aside>
+              <div class="msg-convo">
+                <div class="msg-head msg-head-lg"><span class="msg-av msg-av-lg" style="--av:#e3603f" data-status="online">MS</span><div class="min-w-0"><p class="msg-name text-[15px]">Maya Santos</p><p class="msg-sub">Active now</p></div><span class="msg-head-actions"><span class="msg-iconbtn"><svg class="msg-ic h-[18px] w-[18px]"><use href="#i-video"/></svg></span><span class="msg-iconbtn"><svg class="msg-ic h-[18px] w-[18px]"><use href="#i-phone"/></svg></span><span class="msg-iconbtn hidden sm:inline-flex"><svg class="msg-ic h-[18px] w-[18px]"><use href="#i-adduser"/></svg></span></span></div>
+                <div class="msg-thread msg-thread-lg">
+                  <p class="msg-date">Today</p>
+                  <div class="msg-group"><span class="msg-av msg-av-sm" style="--av:#e3603f">MS</span><div class="msg-stack"><p class="msg-meta">Maya Santos · 6:02 AM</p><p class="msg-bubble">Morning!</p><p class="msg-bubble">Did the Supabase project get set up?</p></div></div>
+                  <div class="msg-group is-me"><div class="msg-stack"><p class="msg-meta">6:04 AM</p><p class="msg-bubble">Yes, users, chats and messages tables are in.</p><p class="msg-bubble">Working on realtime now</p><div class="msg-file"><span class="msg-file-type">PDF</span><span><b>schema-v1.pdf</b><br><span class="msg-sub">248 KB · PDF</span></span></div><p class="msg-seen">Seen</p></div></div>
+                  <p class="msg-call"><svg class="msg-ic h-3.5 w-3.5"><use href="#i-phone"/></svg>Call ended · 14m 22s</p>
+                  <div class="msg-group"><span class="msg-av msg-av-sm" style="--av:#e3603f">MS</span><div class="msg-stack"><p class="msg-meta">Maya Santos · 6:12 AM</p><p class="msg-bubble">Nice. Sounds good, call me at 7?</p><span class="msg-reaction">👍 1</span></div></div>
+                </div>
+                <p class="msg-typing"><span class="msg-dots" aria-hidden="true"><i></i><i></i><i></i></span>Maya is typing…</p>
+                <div class="msg-composer msg-composer-lg"><svg class="msg-ic h-[18px] w-[18px]"><use href="#i-emoji"/></svg><span>Type a message</span><svg class="msg-ic ml-auto h-[18px] w-[18px]"><use href="#i-image"/></svg><svg class="msg-ic h-[18px] w-[18px]"><use href="#i-mic"/></svg><span class="msg-send"><svg class="msg-ic h-4 w-4"><use href="#i-send"/></svg></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="msg-phones mt-14" data-reveal>
+            <figure class="msg-phone-fig">
+              <div class="msg-phone"><div class="msg-scope msg-phone-screen" role="img" aria-label="Mobile chat list">
+                <p class="msg-status"><span>9:41</span><span>●●● ▮</span></p>
+                <div class="flex items-center gap-2.5 px-4 pb-2 pt-1"><span class="msg-av msg-av-sm" style="--av:#0f8fe0" data-status="online">AM</span><p class="text-lg font-bold tracking-tight">Chats</p><span class="msg-iconbtn ml-auto"><svg class="msg-ic h-4 w-4"><use href="#i-edit"/></svg></span></div>
+                <div class="msg-search mx-4"><svg class="msg-ic h-3.5 w-3.5"><use href="#i-search"/></svg>Search</div>
+                <div class="msg-row is-active"><span class="msg-av" style="--av:#e3603f" data-status="online">MS</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Maya Santos</span><time>6:12</time></p><p class="msg-row-preview">Sounds good, call me at 7?</p></div></div>
+                <div class="msg-row is-unread"><span class="msg-av" style="--av:#8e44ad" data-status="away">DT</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Design team</span><time>5:48</time></p><p class="msg-row-preview">Leo: pushed the new icons</p></div><span class="msg-count">3</span></div>
+                <div class="msg-row"><span class="msg-av" style="--av:#c98a00" data-status="busy">JP</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Jun Perez</span><time>Yest.</time></p><p class="msg-row-preview"><svg class="msg-ic h-3 w-3 text-[#e3242b]"><use href="#i-phone"/></svg>Missed call</p></div></div>
+                <div class="msg-row"><span class="msg-av" style="--av:#546e7a" data-status="offline">KL</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Kai Lim</span><time>Yest.</time></p><p class="msg-row-preview">You: schema-v1.pdf</p></div></div>
+                <div class="msg-row is-unread"><span class="msg-av" style="--av:#2e7d32" data-status="online">FS</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Friday standup</span><time>Thu</time></p><p class="msg-row-preview">Ana: notes are in the doc</p></div><span class="msg-count">12</span></div>
+                <div class="msg-tabbar"><span class="msg-tab is-active"><svg class="msg-ic h-4 w-4"><use href="#i-chat"/></svg>Chats</span><span class="msg-tab"><svg class="msg-ic h-4 w-4"><use href="#i-phone"/></svg>Calls<b class="msg-badge">1</b></span><span class="msg-tab"><svg class="msg-ic h-4 w-4"><use href="#i-people"/></svg>Contacts</span><span class="msg-tab"><svg class="msg-ic h-4 w-4"><use href="#i-bell"/></svg>Alerts</span></div>
+              </div></div>
+              <figcaption>Chat list <code>mobile_chat_list</code></figcaption>
+            </figure>
+
+            <figure class="msg-phone-fig">
+              <div class="msg-phone"><div class="msg-scope msg-phone-screen" role="img" aria-label="Mobile conversation">
+                <p class="msg-status"><span>9:41</span><span>●●● ▮</span></p>
+                <div class="msg-head"><svg class="msg-ic msg-accent h-4 w-4"><use href="#i-back"/></svg><span class="msg-av msg-av-sm" style="--av:#e3603f" data-status="online">MS</span><div class="min-w-0"><p class="msg-name">Maya Santos</p><p class="msg-sub">Active now</p></div><span class="msg-head-actions"><span class="msg-iconbtn"><svg class="msg-ic h-4 w-4"><use href="#i-video"/></svg></span></span></div>
+                <div class="msg-thread">
+                  <div class="msg-group"><div class="msg-stack"><p class="msg-bubble">Did the Supabase project get set up?</p></div></div>
+                  <div class="msg-group is-me"><div class="msg-stack"><p class="msg-bubble">Yes, tables are in. Working on realtime now</p><div class="msg-file"><span class="msg-file-type">PDF</span><span><b>schema-v1.pdf</b><br><span class="msg-sub">248 KB</span></span></div></div></div>
+                  <p class="msg-call"><svg class="msg-ic h-3.5 w-3.5"><use href="#i-phone"/></svg>Call ended · 14m 22s</p>
+                  <div class="msg-group"><div class="msg-stack"><p class="msg-bubble">Sounds good, call me at 7?</p><span class="msg-reaction">👍 1</span></div></div>
+                </div>
+                <div class="msg-composer"><svg class="msg-ic h-4 w-4"><use href="#i-emoji"/></svg><span>Message</span><span class="msg-send ml-auto"><svg class="msg-ic h-3.5 w-3.5"><use href="#i-send"/></svg></span></div>
+              </div></div>
+              <figcaption>Conversation <code>mobile_conversation</code></figcaption>
+            </figure>
+
+            <figure class="msg-phone-fig">
+              <div class="msg-phone"><div class="msg-phone-screen msg-callscreen" role="img" aria-label="Mobile video call">
+                <p class="msg-status"><span>9:41</span><span>●●● ▮</span></p>
+                <span class="msg-selfview">You</span>
+                <div class="flex flex-1 flex-col items-center justify-center text-center">
+                  <span class="msg-av msg-av-xl ring-4 ring-white/25" style="--av:#e3603f">MS</span>
+                  <p class="mt-4 text-lg font-semibold">Maya Santos</p>
+                  <p class="mt-1 text-xs text-white/70">08:41</p>
+                </div>
+                <div class="flex justify-center gap-3 pb-7"><span class="msg-callbtn bg-white/15"><svg class="msg-ic h-4 w-4"><use href="#i-mic"/></svg></span><span class="msg-callbtn bg-white/15"><svg class="msg-ic h-4 w-4"><use href="#i-video"/></svg></span><span class="msg-callbtn w-14 bg-[#e3242b]"><svg class="msg-ic h-4 w-4"><use href="#i-hangup"/></svg></span></div>
+              </div></div>
+              <figcaption>Video call <code>mobile_call</code></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Block catalog -->
       <section id="blocks" class="border-b border-ink/15 bg-[#eeebff] px-5 py-28 md:px-10 md:py-36">
         <div class="mx-auto max-w-7xl">
-          <div class="max-w-3xl" data-reveal><p class="text-sm font-semibold uppercase tracking-[.18em] text-violet">Composition blocks</p><h2 class="mt-5 text-5xl font-medium leading-[.95] tracking-[-.08em] md:text-7xl">From primitives to product screens.</h2><p class="mt-7 max-w-2xl text-lg leading-8 text-ink/65">Start with a form, ship with a flow. These ready-made blocks show how Jinjalume components become useful application surfaces without adding a JavaScript framework.</p></div>
-          <div class="mt-16 grid gap-6 lg:grid-cols-3">
+          <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+            <div class="max-w-3xl"><p class="text-sm font-semibold uppercase tracking-[.18em] text-violet">Composition blocks</p><h2 class="mt-5 text-5xl font-medium leading-[.95] tracking-[-.08em] md:text-7xl">From primitives to product screens.</h2><p class="mt-7 max-w-2xl text-lg leading-8 text-ink/65">Start with a form, ship with a flow. Four ready-made blocks show how Jinjalume components become real application surfaces without adding a JavaScript framework.</p></div>
+            <a href="https://github.com/phcodesage/jinjalume/blob/main/docs/blocks.md" class="text-sm font-semibold text-ink underline decoration-violet decoration-2 underline-offset-4" target="_blank" rel="noreferrer">All block docs ↗</a>
+          </div>
+          <div class="mt-16 grid gap-6 md:grid-cols-2">
+            <article id="messenger-block" class="component-card block-card" data-reveal>
+              <div class="component-card-head"><span class="inline-flex items-center gap-2">Messaging <b class="rounded-full bg-lime px-2 py-0.5 text-[10px] uppercase tracking-wider text-ink">New</b></span><code>messenger.html</code></div>
+              <div class="ui-preview bg-[#eef6fc] p-4">
+                <div class="msg-scope msg-window msg-h-card">
+                  <aside class="msg-side msg-side-narrow">
+                    <div class="msg-search mt-3"><svg class="msg-ic h-3 w-3"><use href="#i-search"/></svg>Search</div>
+                    <div class="msg-row is-active"><span class="msg-av msg-av-sm" style="--av:#e3603f" data-status="online">MS</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Maya Santos</span></p><p class="msg-row-preview">Call me at 7?</p></div></div>
+                    <div class="msg-row is-unread"><span class="msg-av msg-av-sm" style="--av:#8e44ad" data-status="away">DT</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Design team</span></p><p class="msg-row-preview">New icons</p></div><span class="msg-count">3</span></div>
+                    <div class="msg-row"><span class="msg-av msg-av-sm" style="--av:#c98a00" data-status="busy">JP</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Jun Perez</span></p><p class="msg-row-preview">Missed call</p></div></div>
+                    <div class="msg-row"><span class="msg-av msg-av-sm" style="--av:#546e7a" data-status="offline">KL</span><div class="msg-row-main"><p class="msg-row-top"><span class="msg-row-name">Kai Lim</span></p><p class="msg-row-preview">schema-v1.pdf</p></div></div>
+                  </aside>
+                  <div class="msg-convo">
+                    <div class="msg-head"><span class="msg-av msg-av-sm" style="--av:#e3603f" data-status="online">MS</span><p class="msg-name">Maya Santos</p><span class="msg-head-actions"><span class="msg-iconbtn"><svg class="msg-ic h-3.5 w-3.5"><use href="#i-video"/></svg></span><span class="msg-iconbtn"><svg class="msg-ic h-3.5 w-3.5"><use href="#i-phone"/></svg></span></span></div>
+                    <div class="msg-thread">
+                      <div class="msg-group"><div class="msg-stack"><p class="msg-bubble">Did the project get set up?</p></div></div>
+                      <div class="msg-group is-me"><div class="msg-stack"><p class="msg-bubble">Yes, working on realtime now</p><p class="msg-seen">Seen</p></div></div>
+                      <p class="msg-call"><svg class="msg-ic h-3 w-3"><use href="#i-phone"/></svg>Call ended · 14m</p>
+                      <div class="msg-group"><div class="msg-stack"><p class="msg-bubble">Sounds good, call me at 7?</p></div></div>
+                    </div>
+                    <div class="msg-composer"><span>Type a message</span><span class="msg-send ml-auto"><svg class="msg-ic h-3 w-3"><use href="#i-send"/></svg></span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="component-card-foot"><span>chat list · thread · calls · mobile</span><a href="https://github.com/phcodesage/jinjalume/blob/main/docs/blocks.md#messenger" class="font-semibold text-violet" target="_blank" rel="noreferrer">Inspect ↗</a></div>
+            </article>
+
+            <article id="admin-block" class="component-card block-card" data-reveal data-delay="1">
+              <div class="component-card-head"><span>Operations</span><code>dashboard.html</code></div>
+              <div class="ui-preview bg-paper p-4"><div class="mini-dashboard"><div class="mini-sidebar"><span class="mini-logo">J</span><span class="mini-nav active">Overview</span><span class="mini-nav">Customers</span><span class="mini-nav">Orders</span><span class="mini-nav">Analytics</span></div><div class="min-w-0 flex-1 p-4"><div class="flex items-center justify-between"><div><p class="text-[9px] uppercase tracking-[.15em] text-ink/45">Workspace</p><p class="text-sm font-bold">Overview</p></div><span class="mini-avatar">A</span></div><div class="mt-5 grid grid-cols-2 gap-2"><div class="mini-stat"><span>Revenue</span><b>$48k</b></div><div class="mini-stat"><span>Customers</span><b>2,431</b></div></div><div class="mt-3 rounded-xl bg-white p-3"><p class="text-[10px] font-bold">Recent orders</p><div class="mt-3 space-y-2"><div class="mini-row"><span>Olivia Martin</span><b>$1,240</b></div><div class="mini-row"><span>Phoenix Baker</span><b>$860</b></div><div class="mini-row"><span>Lana Byrd</span><b>$540</b></div></div></div></div></div></div>
+              <div class="component-card-foot"><span>sidebar · KPI cards · table</span><a href="https://github.com/phcodesage/jinjalume/blob/main/docs/blocks.md#dashboard-shell" class="font-semibold text-violet" target="_blank" rel="noreferrer">Inspect ↗</a></div>
+            </article>
+
             <article id="login-block" class="component-card block-card" data-reveal>
               <div class="component-card-head"><span>Authentication</span><code>auth.html</code></div>
               <div class="ui-preview bg-[#f7f4ed] p-5"><div class="mx-auto max-w-xs rounded-2xl bg-white p-5 shadow-soft"><p class="text-[10px] font-bold uppercase tracking-[.18em] text-violet">Sign in</p><h3 class="mt-2 text-xl font-bold tracking-[-.05em]">Welcome back</h3><p class="mt-1 text-[11px] text-ink/55">Continue to your workspace.</p><div class="mt-5 space-y-3"><div class="mini-field"><span>Email address</span></div><div class="mini-field"><span>Password</span></div></div><div class="mt-4 rounded-lg bg-ink py-2 text-center text-[11px] font-semibold text-white">Sign in</div><p class="mt-4 text-center text-[10px] text-ink/50">Forgot password?</p></div></div>
@@ -129,17 +340,27 @@
               <div class="ui-preview bg-white p-5"><div class="mx-auto max-w-xs rounded-2xl border border-ink/10 bg-paper p-5"><p class="text-[10px] font-bold uppercase tracking-[.18em] text-violet">Get started</p><h3 class="mt-2 text-xl font-bold tracking-[-.05em]">Create your account</h3><div class="mt-5 space-y-3"><div class="mini-field"><span>Full name</span></div><div class="mini-field"><span>Email address</span></div><div class="mini-field"><span>Password</span></div></div><div class="mt-4 flex items-start gap-2 text-[10px] text-ink/55"><span class="mt-0.5 h-3 w-3 rounded border border-ink/20 bg-white"></span><span>I agree to the <b class="text-violet">terms and conditions.</b></span></div><div class="mt-4 rounded-lg bg-ink py-2 text-center text-[11px] font-semibold text-white">Create account</div></div></div>
               <div class="component-card-foot"><span>signup form · consent state</span><a href="https://github.com/phcodesage/jinjalume/blob/main/docs/blocks.md#login-and-signup-forms" class="font-semibold text-violet" target="_blank" rel="noreferrer">Inspect ↗</a></div>
             </article>
-
-            <article id="admin-block" class="component-card block-card" data-reveal data-delay="2">
-              <div class="component-card-head"><span>Operations</span><code>dashboard.html</code></div>
-              <div class="ui-preview bg-paper p-4"><div class="mini-dashboard"><div class="mini-sidebar"><span class="mini-logo">J</span><span class="mini-nav active">Overview</span><span class="mini-nav">Customers</span><span class="mini-nav">Orders</span><span class="mini-nav">Analytics</span></div><div class="min-w-0 flex-1 p-4"><div class="flex items-center justify-between"><div><p class="text-[9px] uppercase tracking-[.15em] text-ink/45">Workspace</p><p class="text-sm font-bold">Overview</p></div><span class="mini-avatar">A</span></div><div class="mt-5 grid grid-cols-2 gap-2"><div class="mini-stat"><span>Revenue</span><b>$48k</b></div><div class="mini-stat"><span>Customers</span><b>2,431</b></div></div><div class="mt-3 rounded-xl bg-white p-3"><p class="text-[10px] font-bold">Recent orders</p><div class="mt-3 space-y-2"><div class="mini-row"><span>Olivia Martin</span><b>$1,240</b></div><div class="mini-row"><span>Phoenix Baker</span><b>$860</b></div><div class="mini-row"><span>Lana Byrd</span><b>$540</b></div></div></div></div></div></div>
-              <div class="component-card-foot"><span>sidebar · KPI cards · table</span><a href="https://github.com/phcodesage/jinjalume/blob/main/docs/blocks.md#dashboard-shell" class="font-semibold text-violet" target="_blank" rel="noreferrer">Inspect ↗</a></div>
-            </article>
           </div>
         </div>
       </section>
 
-      <section id="components" class="bg-white px-5 py-28 md:px-10 md:py-36">
+      <!-- Get started -->
+      <section id="start" class="px-5 py-28 md:px-10 md:py-36">
+        <div class="mx-auto max-w-7xl">
+          <div class="max-w-3xl" data-reveal><p class="text-sm font-semibold uppercase tracking-[.18em] text-violet">Get started</p><h2 class="mt-5 text-5xl font-medium leading-[.95] tracking-[-.08em] md:text-7xl">Three steps to your first screen.</h2></div>
+          <ol class="mt-16 grid gap-6 lg:grid-cols-3">
+            <li class="component-card flex flex-col p-6" data-reveal><span class="text-3xl font-semibold tracking-[-.06em]">01</span><h3 class="mt-4 text-xl font-semibold">Install the kit</h3><p class="mb-6 mt-2 flex-1 text-sm leading-6 text-ink/60">Add the package next to Flask.</p><pre class="code-chip"><code>pip install jinjalume</code></pre></li>
+            <li class="component-card flex flex-col p-6" data-reveal data-delay="1"><span class="text-3xl font-semibold tracking-[-.06em]">02</span><h3 class="mt-4 text-xl font-semibold">Register the templates</h3><p class="mb-6 mt-2 flex-1 text-sm leading-6 text-ink/60">One line makes every macro importable.</p><pre class="code-chip"><code>from jinjalume import Jinjalume
+
+Jinjalume(app)</code></pre></li>
+            <li class="component-card flex flex-col p-6" data-reveal data-delay="2"><span class="text-3xl font-semibold tracking-[-.06em]">03</span><h3 class="mt-4 text-xl font-semibold">Render a block</h3><p class="mb-6 mt-2 flex-1 text-sm leading-6 text-ink/60">Pass your data and keep your own Tailwind build.</p><pre class="code-chip"><code>{% from "jinjalume/blocks/messenger.html"
+   import messenger_shell %}
+{{ messenger_shell(user, chats=chats) }}</code></pre></li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="components" class="border-y border-ink/15 bg-white px-5 py-28 md:px-10 md:py-36">
         <div class="mx-auto max-w-7xl">
           <div class="flex flex-wrap items-end justify-between gap-6" data-reveal><div><p class="text-sm font-semibold uppercase tracking-[.18em] text-violet">The building blocks</p><h2 class="mt-5 text-5xl font-medium leading-[.95] tracking-[-.08em] md:text-7xl">Small pieces.<br>Serious range.</h2></div><a href="https://github.com/phcodesage/jinjalume/tree/main/jinjalume/templates/jinjalume" class="text-sm font-semibold text-ink underline decoration-violet decoration-2 underline-offset-4" target="_blank" rel="noreferrer">Inspect every macro ↗</a></div>
           <div class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -151,7 +372,7 @@
         </div>
       </section>
 
-      <section id="principles" class="px-5 py-28 md:px-10 md:py-36"><div class="mx-auto grid max-w-7xl gap-16 lg:grid-cols-[.9fr_1.1fr] lg:gap-28"><div data-reveal><p class="text-sm font-semibold uppercase tracking-[.18em] text-violet">Why Jinjalume</p><h2 class="mt-5 text-5xl font-medium leading-[.95] tracking-[-.08em] md:text-7xl">HTML is still a superpower.</h2></div><div class="grid gap-10 sm:grid-cols-2" data-reveal data-delay="1"><div><p class="text-3xl font-semibold tracking-[-.06em]">01</p><h3 class="mt-4 text-xl font-semibold">Server-first.</h3><p class="mt-3 leading-7 text-ink/60">Forms submit, dialogs close, and pages work before JavaScript enters the room.</p></div><div><p class="text-3xl font-semibold tracking-[-.06em]">02</p><h3 class="mt-4 text-xl font-semibold">Composable.</h3><p class="mt-3 leading-7 text-ink/60">Use one macro in a template or compose a complete login flow and admin console.</p></div><div><p class="text-3xl font-semibold tracking-[-.06em]">03</p><h3 class="mt-4 text-xl font-semibold">Your tokens.</h3><p class="mt-3 leading-7 text-ink/60">Semantic CSS variables keep themes, brands, and accessibility decisions in your hands.</p></div><div><p class="text-3xl font-semibold tracking-[-.06em]">04</p><h3 class="mt-4 text-xl font-semibold">Python-shaped.</h3><p class="mt-3 leading-7 text-ink/60">Stay in Flask, Jinja, and the tools you already know. Ship the useful thing.</p></div></div></div></section>
+      <section id="principles" class="px-5 py-28 md:px-10 md:py-36"><div class="mx-auto grid max-w-7xl gap-16 lg:grid-cols-[.9fr_1.1fr] lg:gap-28"><div data-reveal><p class="text-sm font-semibold uppercase tracking-[.18em] text-violet">Why Jinjalume</p><h2 class="mt-5 text-5xl font-medium leading-[.95] tracking-[-.08em] md:text-7xl">HTML is still a superpower.</h2></div><div class="grid gap-10 sm:grid-cols-2" data-reveal data-delay="1"><div><p class="text-3xl font-semibold tracking-[-.06em]">01</p><h3 class="mt-4 text-xl font-semibold">Server-first.</h3><p class="mt-3 leading-7 text-ink/60">Forms submit, dialogs close, and messages send before JavaScript enters the room.</p></div><div><p class="text-3xl font-semibold tracking-[-.06em]">02</p><h3 class="mt-4 text-xl font-semibold">Composable.</h3><p class="mt-3 leading-7 text-ink/60">Use one macro in a template or compose a login flow, an admin console, or a messenger.</p></div><div><p class="text-3xl font-semibold tracking-[-.06em]">03</p><h3 class="mt-4 text-xl font-semibold">Your tokens.</h3><p class="mt-3 leading-7 text-ink/60">Semantic CSS variables keep themes, brands, and accessibility decisions in your hands.</p></div><div><p class="text-3xl font-semibold tracking-[-.06em]">04</p><h3 class="mt-4 text-xl font-semibold">Python-shaped.</h3><p class="mt-3 leading-7 text-ink/60">Stay in Flask, Jinja, and the tools you already know. Ship the useful thing.</p></div></div></div></section>
 
       <section id="contribute" class="overflow-hidden border-y border-ink/15 bg-ink px-5 py-28 text-white md:px-10 md:py-36"><div class="relative mx-auto max-w-7xl"><div class="absolute -right-20 -top-32 h-80 w-80 rounded-full bg-violet/70 blur-3xl" aria-hidden="true"></div><div class="relative max-w-3xl" data-reveal><p class="text-sm font-semibold uppercase tracking-[.18em] text-lime">Open source by design</p><h2 class="mt-5 text-5xl font-medium leading-[.95] tracking-[-.08em] md:text-7xl">Bring your best server-rendered ideas.</h2><p class="mt-7 max-w-2xl text-lg leading-8 text-white/60">Jinjalume is early, opinionated, and ready for useful contributions. Add a component, improve an accessibility state, or bring the next application block.</p><div class="mt-9 flex flex-wrap gap-3"><a href="https://github.com/phcodesage/jinjalume/issues" class="rounded-full bg-lime px-6 py-3.5 text-base font-semibold text-ink transition hover:bg-white" target="_blank" rel="noreferrer">See open issues <span aria-hidden="true">↗</span></a><a href="https://github.com/phcodesage/jinjalume/blob/main/CONTRIBUTING.md" class="rounded-full border border-white/20 px-6 py-3.5 text-base font-semibold transition hover:border-lime hover:text-lime" target="_blank" rel="noreferrer">Read contributing guide <span aria-hidden="true">↗</span></a></div></div></div></section>
     </main>

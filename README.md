@@ -13,7 +13,7 @@ Jinjalume is an open-source, HTML-first component kit for developers who want re
 - A copy-paste [component reference](docs/components.md) with signatures and rendered markup examples
 - Tailwind CSS v4 build setup
 - A working Flask demo
-- Copy-paste UI blocks for authentication and admin dashboards
+- Copy-paste UI blocks for authentication, admin dashboards, and a messenger with chat and call screens
 - Contributor documentation, issue templates, and continuous integration
 
 ## Quick start
@@ -100,7 +100,7 @@ The `/htmx` demo shows an optional HTMX enhancement around a normal Flask form. 
 
 ## UI blocks
 
-The demo also includes realistic application screens at `/blocks`, `/login`, `/signup`, and `/admin`. The reusable block macros live under `jinjalume/blocks/` and compose the core components into auth flows and a responsive admin console. See [docs/blocks.md](docs/blocks.md) for signatures and copy-paste examples.
+The demo also includes realistic application screens at `/blocks`, `/login`, `/signup`, `/admin`, `/messenger`, and `/messenger/mobile`. The reusable block macros live under `jinjalume/blocks/` and compose the core components into auth flows, a responsive admin console, and a desktop and mobile messenger. See [docs/blocks.md](docs/blocks.md) for signatures and copy-paste examples.
 
 The public landing page source lives in [`site/`](site/). The Pages workflow publishes it from the `main` branch. Before the first deployment, a repository administrator or maintainer must open [Settings → Pages](https://github.com/phcodesage/jinjalume/settings/pages) and select **GitHub Actions** as the build source; this is a one-time repository setting that cannot be enabled by the default workflow token.
 
