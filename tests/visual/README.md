@@ -22,4 +22,6 @@ When a deliberate visual change is made, review the result and update references
 npx playwright test --update-snapshots
 ```
 
-CI installs Chromium and runs the same command. Failed reports and screenshots are uploaded as workflow artifacts; generated artifacts are not committed.
+The landing page loads Tailwind and fonts from CDNs, so it is checked with behaviour assertions instead of reference PNGs. Its spec also saves full-page and messenger-section screenshots to `test-results/` for review.
+
+CI installs Chromium and runs the same command. Reports and screenshots are uploaded as workflow artifacts; generated artifacts are not committed.

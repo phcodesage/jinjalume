@@ -34,6 +34,20 @@ document.querySelectorAll("[data-copy]").forEach((copyButton) => {
   });
 });
 
+const showcase = document.querySelector("[data-msg-showcase]");
+if (showcase) {
+  const themeButtons = showcase.querySelectorAll("[data-msg-theme-option]");
+  themeButtons.forEach((themeButton) => {
+    themeButton.addEventListener("click", () => {
+      const theme = themeButton.dataset.msgThemeOption;
+      showcase.dataset.msgTheme = theme;
+      themeButtons.forEach((other) => {
+        other.setAttribute("aria-pressed", String(other === themeButton));
+      });
+    });
+  });
+}
+
 const revealItems = document.querySelectorAll("[data-reveal]");
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver((entries, currentObserver) => {
