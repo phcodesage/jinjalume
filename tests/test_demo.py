@@ -113,3 +113,28 @@ def test_htmx_request_reports_empty_messages():
 
     assert response.status_code == 200
     assert b"Message required" in response.data
+
+
+def test_messenger_routes_render_desktop_and_mobile_screens():
+    client = app.test_client()
+
+    desktop = client.get("/messenger")
+    mobile = client.get("/messenger/mobile")
+
+    assert desktop.status_code == 200
+    assert b"Conversation with Maya Santos" in desktop.data
+    assert b'name="message"' in desktop.data
+    assert b'aria-label="Start video call"' in desktop.data
+    assert b"Incoming call from Design team" in desktop.data
+    assert b"Maya is typing" in desktop.data
+    assert mobile.status_code == 200
+    assert b"Chat list" in mobile.data
+    assert b'aria-label="Back to chats"' in mobile.data
+    assert b'aria-label="End call"' in mobile.data
+
+
+def test_messenger_composer_echoes_a_posted_message():
+    response = app.test_client().post("/messenger", data={"message": "On my way"})
+
+    assert response.status_code == 200
+    assert b"On my way" in response.data

@@ -33,6 +33,15 @@
   --jl-accent: #7c3aed;
   --jl-accent-surface: #ede9fe;
   --jl-accent-text: #6d28d9;
+  --jl-msg-panel: #ffffff;
+  --jl-msg-wash: #e3f3fd;
+  --jl-msg-hover: #f2f5f8;
+  --jl-msg-selected: #e6eef6;
+  --jl-msg-line: #e3e7eb;
+  --jl-msg-accent: #0f8fe0;
+  --jl-msg-accent-2: #00b0f0;
+  --jl-msg-me: #cbe9fb;
+  --jl-msg-them: #f1f3f5;
 }
 
 [data-theme="dark"] {
@@ -68,6 +77,15 @@
   --jl-accent: #c4b5fd;
   --jl-accent-surface: #4c1d95;
   --jl-accent-text: #ede9fe;
+  --jl-msg-panel: #16191d;
+  --jl-msg-wash: #0f2a3d;
+  --jl-msg-hover: #1f242a;
+  --jl-msg-selected: #20303f;
+  --jl-msg-line: #2a3037;
+  --jl-msg-accent: #3aa8f0;
+  --jl-msg-accent-2: #22c0f5;
+  --jl-msg-me: #13476a;
+  --jl-msg-them: #262b31;
 }
 
 @source "../../demo/templates";

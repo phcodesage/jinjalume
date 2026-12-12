@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "jinjalume/blocks/messenger.html" import phone_frame, mobile_chat_list, mobile_conversation, mobile_call %}
+
+{% block title %}Messenger mobile · Jinjalume{% endblock %}
+{% block main_class %}mx-auto max-w-6xl px-4 py-8 sm:px-6{% endblock %}
+
+{% block content %}
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-[var(--jl-text)]">Messenger on mobile</h1>
+      <p class="mt-1 text-sm text-[var(--jl-text-muted)]">Phone-sized chat list, conversation and call screens. Drop each macro into a full-height page on small screens.</p>
+    </div>
+    <a href="{{ url_for('messenger') }}" class="text-sm font-semibold text-[var(--jl-msg-accent)]">← Desktop layout</a>
+  </div>
+  <div class="grid justify-items-center gap-8 md:grid-cols-2 lg:grid-cols-3">
+    {% call phone_frame("Chat list") %}{{ mobile_chat_list(user, chats=chats[:4], favorites=favorites, active_chat="maya", badges=badges) }}{% endcall %}
+    {% call phone_frame("Conversation") %}{{ mobile_conversation(contact, messages=messages, composer_action=url_for("messenger")) }}{% endcall %}
+    {% call phone_frame("Video call", dark=True) %}{{ mobile_call(contact, duration="08:41") }}{% endcall %}
+  </div>
+{% endblock %}

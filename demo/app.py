@@ -211,3 +211,121 @@ def htmx_demo():
         result_title=result_title,
         result_message=result_message,
     )
+
+
+MESSENGER_USER = {"name": "Alex Morgan", "status": "online", "mood": "Shipping the new release"}
+
+MESSENGER_FAVORITES = [
+    {
+        "id": "maya",
+        "name": "Maya Santos",
+        "status": "online",
+        "time": "6:12 AM",
+        "preview": "Sounds good, call me at 7?",
+        "href": "/messenger",
+    },
+]
+
+MESSENGER_CHATS = [
+    {
+        "id": "design",
+        "name": "Design team",
+        "status": "away",
+        "time": "5:48 AM",
+        "preview": "Leo: pushed the new icons",
+        "unread": 3,
+    },
+    {
+        "id": "jun",
+        "name": "Jun Perez",
+        "status": "busy",
+        "time": "Yesterday",
+        "preview": "Missed call",
+        "missed_call": True,
+    },
+    {
+        "id": "kai",
+        "name": "Kai Lim",
+        "status": "offline",
+        "time": "Yesterday",
+        "preview": "You: schema-v1.pdf",
+    },
+    {
+        "id": "standup",
+        "name": "Friday standup",
+        "status": "online",
+        "time": "Thu",
+        "preview": "Ana: notes are in the doc",
+        "unread": 12,
+    },
+    {"id": "nora", "name": "Nora Ocampo", "status": "offline", "time": "Wed", "preview": "Thanks!"},
+    {
+        "id": "ben",
+        "name": "Ben Villar",
+        "status": "offline",
+        "time": "Mon",
+        "preview": "See you then",
+    },
+]
+
+MESSENGER_CONTACT = {"name": "Maya Santos", "status": "online", "subtitle": "Active now"}
+
+
+def messenger_messages(new_message=None):
+    messages = [
+        {"kind": "date", "label": "Today"},
+        {
+            "sender": "them",
+            "time": "6:02 AM",
+            "texts": ["Morning!", "Did the Supabase project get set up?"],
+        },
+        {
+            "sender": "me",
+            "time": "6:04 AM",
+            "texts": ["Yes, users, chats and messages tables are in.", "Working on realtime now"],
+            "file": {"name": "schema-v1.pdf", "size": "248 KB", "type": "PDF"},
+            "seen": True,
+        },
+        {"sender": "them", "kind": "call", "label": "Call ended", "duration": "14m 22s"},
+        {
+            "sender": "them",
+            "time": "6:12 AM",
+            "texts": ["Nice. Sounds good, call me at 7?"],
+            "reaction": "👍 1",
+        },
+    ]
+    if new_message:
+        messages.append({"sender": "me", "time": "Just now", "texts": [new_message]})
+    return messages
+
+
+MESSENGER_CALLS = [
+    {"name": "Maya Santos", "time": "6:20 AM", "detail": "Outgoing video · 14m 22s"},
+    {"name": "Jun Perez", "time": "Yesterday", "detail": "Missed call", "missed": True},
+    {"name": "Friday standup", "time": "Thu", "detail": "Group call · 32m"},
+]
+
+
+def messenger_context(new_message=None):
+    return {
+        "user": MESSENGER_USER,
+        "favorites": MESSENGER_FAVORITES,
+        "chats": MESSENGER_CHATS,
+        "contact": MESSENGER_CONTACT,
+        "messages": messenger_messages(new_message),
+        "calls": MESSENGER_CALLS,
+        "badges": {"calls": "1", "notifications": "2"},
+    }
+
+
+@app.route("/messenger", methods=["GET", "POST"])
+def messenger():
+    """Render the desktop messenger block; posting a message echoes it without saving."""
+
+    new_message = request.form.get("message", "").strip() if request.method == "POST" else ""
+    return render_template("messenger.html", **messenger_context(new_message or None))
+
+
+@app.get("/messenger/mobile")
+def messenger_mobile():
+    return render_template("messenger_mobile.html", **messenger_context())

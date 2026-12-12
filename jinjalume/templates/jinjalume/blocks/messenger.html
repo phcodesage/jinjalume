@@ -1,0 +1,356 @@
+{#
+  Messenger blocks: a chat and calling layout in the classic desktop
+  messenger style (two panes, light blue accents, flat bubbles), plus
+  phone-sized screens. Pure Jinja macros; data comes from your app
+  (for example, rows loaded from Supabase).
+#}
+
+{% set _paths = {
+  "chat": '<path d="M4 5.5h16v10H9l-5 4z"/>',
+  "phone": '<path d="M6.5 3.5l3 3-2 2.5a11 11 0 0 0 7.5 7.5l2.5-2 3 3-2 2.5C11 20 4 13 4 5.5z"/>',
+  "people": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 19.5c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.3 0 4 1.2 4.5 3.5"/>',
+  "bell": '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5h4"/>',
+  "video": '<rect x="3" y="6.5" width="12.5" height="11" rx="2"/><path d="M15.5 10.5l5-3v9l-5-3z"/>',
+  "edit": '<path d="M4 20l1-4.5L15.5 5l3.5 3.5L8.5 19z"/><path d="M13.5 7l3.5 3.5"/>',
+  "search": '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
+  "more": '<circle cx="5.5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18.5" cy="12" r="1.2" fill="currentColor"/>',
+  "adduser": '<circle cx="10" cy="8" r="3.5"/><path d="M3 19.5c.8-3.5 3.6-5 7-5 1.5 0 2.8.3 3.9.9"/><path d="M18.5 14v6M15.5 17h6"/>',
+  "emoji": '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1.8 2 5.2 2 7 0"/><circle cx="9.3" cy="10" r=".8" fill="currentColor"/><circle cx="14.7" cy="10" r=".8" fill="currentColor"/>',
+  "image": '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/>',
+  "card": '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.6-1.5 1.8-2.2 3.2-2.2s2.6.7 3.2 2.2M14.5 10h3.5M14.5 13h3.5"/>',
+  "send": '<path d="M4 12l16-7.5-5.5 15.5-3-6.5z" fill="currentColor" stroke="none"/>',
+  "plus": '<path d="M12 5v14M5 12h14"/>',
+  "mic": '<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>',
+  "share": '<rect x="3" y="4.5" width="18" height="12.5" rx="1.5"/><path d="M8.5 20.5h7M12 13.5V8M9.5 10.5L12 8l2.5 2.5"/>',
+  "heart": '<path d="M12 19.5s-7.5-4.5-7.5-10A4 4 0 0 1 12 7.2a4 4 0 0 1 7.5 2.3c0 5.5-7.5 10-7.5 10z"/>',
+  "hangup": '<path d="M3 13.5c5-4.5 13-4.5 18 0l-2 2.5-3.5-1.2V12a10 10 0 0 0-7 0v2.8L5 16z" fill="currentColor" stroke="none"/>',
+  "grid": '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
+  "dial": '<circle cx="6" cy="5.5" r="1.2" fill="currentColor"/><circle cx="12" cy="5.5" r="1.2" fill="currentColor"/><circle cx="18" cy="5.5" r="1.2" fill="currentColor"/><circle cx="6" cy="11.5" r="1.2" fill="currentColor"/><circle cx="12" cy="11.5" r="1.2" fill="currentColor"/><circle cx="18" cy="11.5" r="1.2" fill="currentColor"/><circle cx="12" cy="17.5" r="1.2" fill="currentColor"/>',
+  "chevron": '<path d="M7 10l5 5 5-5"/>',
+  "back": '<path d="M15 5l-7 7 7 7"/>',
+  "star": '<path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/>'
+} %}
+
+{% set _avatar_colors = ["#e3603f", "#0f8fe0", "#c98a00", "#2e7d32", "#8e44ad", "#546e7a", "#c2185b", "#7a5bc7"] %}
+
+{% set _presence = {
+  "online": "bg-[#6bb700]",
+  "away": "bg-[#f8b800]",
+  "busy": "bg-[#e3242b]",
+  "offline": "bg-[var(--jl-msg-panel)] ring-2 ring-inset ring-[var(--jl-text-subtle)]"
+} %}
+
+{% macro msg_icon(name, class_name="h-5 w-5") -%}
+  <svg aria-hidden="true" viewBox="0 0 24 24" class="shrink-0 {{ class_name }}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{{ _paths.get(name, _paths["chat"])|safe }}</svg>
+{%- endmacro %}
+
+{% macro initials(name) -%}
+  {%- set parts = (name|trim).split() -%}
+  {%- if parts|length > 1 %}{{ (parts[0]|first ~ parts[-1]|first)|upper }}{% else %}{{ (name|trim)[:2]|upper }}{% endif -%}
+{%- endmacro %}
+
+{% macro presence_avatar(name, status=None, size="md", src=None, class_name="") -%}
+  {% set sizes = {"xs": "h-6 w-6 text-[9px]", "sm": "h-8 w-8 text-xs", "md": "h-10 w-10 text-sm", "lg": "h-12 w-12 text-base", "xl": "h-24 w-24 text-3xl"} %}
+  {% set color = _avatar_colors[(name|length) % (_avatar_colors|length)] %}
+  <span class="relative inline-flex shrink-0 {{ class_name }}">
+    {% if src %}
+      <img src="{{ src }}" alt="{{ name }}" class="{{ sizes.get(size, sizes['md']) }} rounded-full object-cover">
+    {% else %}
+      <span role="img" aria-label="{{ name }}" class="{{ sizes.get(size, sizes['md']) }} inline-flex items-center justify-center rounded-full font-semibold text-white" style="background: {{ color }}">{{ initials(name) }}</span>
+    {% endif %}
+    {% if status %}
+      <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[var(--jl-msg-panel)] {{ _presence.get(status, _presence['offline']) }}"><span class="sr-only">{{ status }}</span></span>
+    {% endif %}
+  </span>
+{%- endmacro %}
+
+{% macro chat_row(chat, active=False, compact=False) -%}
+  {% set unread = chat.get("unread", 0) %}
+  <a href="{{ chat.get('href', '#') }}"{% if active %} aria-current="true"{% endif %} class="flex items-center gap-3 {% if compact %}px-3.5 py-2{% else %}px-4 py-2.5{% endif %} {% if active %}bg-[var(--jl-msg-selected)]{% else %}hover:bg-[var(--jl-msg-hover)]{% endif %}">
+    {{ presence_avatar(chat.get("name", "Chat"), chat.get("status")) }}
+    <span class="min-w-0 flex-1">
+      <span class="flex items-baseline justify-between gap-2">
+        <span class="truncate text-sm {% if unread %}font-semibold{% endif %} text-[var(--jl-text)]">{{ chat.get("name", "Chat") }}</span>
+        <span class="shrink-0 text-xs text-[var(--jl-text-subtle)]">{{ chat.get("time", "") }}</span>
+      </span>
+      <span class="mt-0.5 flex items-center gap-1 truncate text-[13px] {% if unread %}text-[var(--jl-text)]{% else %}text-[var(--jl-text-subtle)]{% endif %}">
+        {% if chat.get("missed_call") %}{{ msg_icon("phone", "h-3.5 w-3.5 text-[#e3242b]") }}{% endif %}
+        <span class="truncate">{{ chat.get("preview", "") }}</span>
+      </span>
+    </span>
+    {% if unread %}<span class="shrink-0 rounded-full bg-[var(--jl-msg-accent)] px-1.5 text-[11px] font-semibold leading-[18px] text-white">{{ unread }}</span>{% endif %}
+  </a>
+{%- endmacro %}
+
+{% macro _tab(name, icon, label, active, badge=None, size="text-xs") -%}
+  <a href="#{{ name }}"{% if active %} aria-current="page"{% endif %} class="relative flex flex-col items-center gap-0.5 rounded-md py-1.5 {{ size }} {% if active %}font-semibold text-[var(--jl-msg-accent)]{% else %}text-[var(--jl-text-subtle)] hover:text-[var(--jl-text)]{% endif %}">
+    {{ msg_icon(icon) }}{{ label }}
+    {% if badge %}<span class="absolute left-[calc(50%+6px)] top-0.5 rounded-full bg-[#e3242b] px-1.5 text-[10px] font-semibold leading-[15px] text-white">{{ badge }}</span>{% endif %}
+  </a>
+{%- endmacro %}
+
+{% macro messenger_sidebar(user, chats=[], favorites=[], active_chat=None, active_tab="chats", search_action="", badges={}, class_name="") -%}
+  <aside aria-label="Conversations" class="flex min-w-0 flex-col border-r border-[var(--jl-msg-line)] bg-gradient-to-b from-[var(--jl-msg-wash)] to-[var(--jl-msg-panel)] to-[220px] {{ class_name }}">
+    <div class="flex items-center gap-3 px-4 pb-3 pt-4">
+      {{ presence_avatar(user.get("name", "You"), user.get("status", "online"), "lg", user.get("avatar_url")) }}
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-[15px] font-semibold text-[var(--jl-text)]">{{ user.get("name", "You") }}</p>
+        <p class="truncate text-xs text-[var(--jl-text-subtle)]">{{ user.get("mood") or "Set a mood message" }}</p>
+      </div>
+      <button type="button" aria-label="More options" class="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--jl-text-subtle)] hover:bg-[var(--jl-msg-hover)]">{{ msg_icon("more") }}</button>
+    </div>
+    <form action="{{ search_action }}" method="get" role="search" class="flex items-center gap-2 px-4 pb-3">
+      <label class="flex h-9 flex-1 items-center gap-2 rounded-full border border-[var(--jl-msg-line)] bg-[var(--jl-msg-panel)] px-3 text-sm text-[var(--jl-text-subtle)] focus-within:ring-2 focus-within:ring-[var(--jl-msg-accent)]">
+        {{ msg_icon("search", "h-4 w-4") }}
+        <span class="sr-only">Search</span>
+        <input type="search" name="q" placeholder="People, groups, messages" class="w-full bg-transparent text-[var(--jl-text)] outline-none placeholder:text-[var(--jl-text-subtle)]">
+      </label>
+      <button type="button" aria-label="Dial pad" class="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--jl-text-subtle)] hover:bg-[var(--jl-msg-hover)]">{{ msg_icon("dial") }}</button>
+    </form>
+    <nav aria-label="Messenger sections" class="grid grid-cols-4 px-2 pb-2.5">
+      {{ _tab("chats", "chat", "Chats", active_tab == "chats", badges.get("chats")) }}
+      {{ _tab("calls", "phone", "Calls", active_tab == "calls", badges.get("calls")) }}
+      {{ _tab("contacts", "people", "Contacts", active_tab == "contacts", badges.get("contacts")) }}
+      {{ _tab("notifications", "bell", "Notifications", active_tab == "notifications", badges.get("notifications")) }}
+    </nav>
+    <div class="flex gap-2.5 px-4 pb-3.5">
+      <a href="#meeting" class="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full border border-[var(--jl-msg-accent)] bg-[var(--jl-msg-panel)] text-sm font-semibold text-[var(--jl-msg-accent)] hover:bg-[var(--jl-msg-wash)]">{{ msg_icon("video", "h-[18px] w-[18px]") }}Start meeting</a>
+      <a href="#new-chat" class="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full border border-[var(--jl-msg-accent)] bg-[var(--jl-msg-panel)] text-sm font-semibold text-[var(--jl-msg-accent)] hover:bg-[var(--jl-msg-wash)]">{{ msg_icon("edit", "h-[18px] w-[18px]") }}New chat</a>
+    </div>
+    <div class="flex items-center justify-between px-4 pb-1.5 pt-1 text-[13px] text-[var(--jl-text-subtle)]">
+      <span class="inline-flex items-center gap-0.5">Recent chats {{ msg_icon("chevron", "h-4 w-4") }}</span>
+    </div>
+    <div class="min-h-0 flex-1 overflow-y-auto">
+      {% if favorites %}
+        <p class="flex items-center gap-1 px-4 pb-1 pt-2 text-xs text-[var(--jl-text-subtle)]">{{ msg_icon("star", "h-3.5 w-3.5") }}Favorites</p>
+        {% for chat in favorites %}{{ chat_row(chat, active=(chat.get("id") == active_chat)) }}{% endfor %}
+        <p class="px-4 pb-1 pt-3 text-xs text-[var(--jl-text-subtle)]">Chats</p>
+      {% endif %}
+      {% for chat in chats %}{{ chat_row(chat, active=(chat.get("id") == active_chat)) }}{% endfor %}
+    </div>
+  </aside>
+{%- endmacro %}
+
+{% macro conversation_header(contact, compact=False, back_href=None) -%}
+  <header class="flex items-center gap-3 border-b border-[var(--jl-msg-line)] bg-gradient-to-b from-[var(--jl-msg-wash)] to-[var(--jl-msg-panel)] {% if compact %}px-2.5 py-2{% else %}px-5 py-3.5{% endif %}">
+    {% if back_href %}<a href="{{ back_href }}" aria-label="Back to chats" class="inline-flex h-8 w-8 items-center justify-center text-[var(--jl-msg-accent)]">{{ msg_icon("back") }}</a>{% endif %}
+    {{ presence_avatar(contact.get("name", "Contact"), contact.get("status"), "sm" if compact else "lg") }}
+    <div class="min-w-0 flex-1">
+      <h2 class="truncate {% if compact %}text-[15px]{% else %}text-lg{% endif %} font-semibold leading-tight text-[var(--jl-text)]">{{ contact.get("name", "Contact") }}</h2>
+      <p class="mt-0.5 flex items-center gap-2 text-xs text-[var(--jl-text-subtle)]">
+        <span>{{ contact.get("subtitle", "Active now") }}</span>
+        {% if not compact %}
+          <span aria-hidden="true" class="h-3 w-px bg-[var(--jl-msg-line)]"></span>
+          <a href="#gallery" class="inline-flex items-center gap-1 text-[var(--jl-msg-accent)]">{{ msg_icon("image", "h-3.5 w-3.5") }}Gallery</a>
+          <span aria-hidden="true" class="hidden h-3 w-px bg-[var(--jl-msg-line)] sm:inline"></span>
+          <a href="#find" class="hidden items-center gap-1 text-[var(--jl-msg-accent)] sm:inline-flex">{{ msg_icon("search", "h-3.5 w-3.5") }}Find</a>
+        {% endif %}
+      </p>
+    </div>
+    <div class="flex items-center gap-2">
+      {% set btn = "inline-flex items-center justify-center text-[var(--jl-msg-accent)] " ~ ("h-9 w-9" if compact else "h-10 w-10 rounded-lg border border-[var(--jl-msg-line)] bg-[var(--jl-msg-panel)] hover:bg-[var(--jl-msg-wash)]") %}
+      <a href="{{ contact.get('video_href', '#video-call') }}" aria-label="Start video call" class="{{ btn }}">{{ msg_icon("video") }}</a>
+      <a href="{{ contact.get('call_href', '#audio-call') }}" aria-label="Start audio call" class="{{ btn }}">{{ msg_icon("phone") }}</a>
+      {% if not compact %}<a href="#add-people" aria-label="Add people" class="{{ btn }} max-sm:hidden">{{ msg_icon("adduser") }}</a>{% endif %}
+    </div>
+  </header>
+{%- endmacro %}
+
+{% macro message_group(group, contact_name="", show_avatar=True, compact=False) -%}
+  {% set mine = group.get("sender") == "me" %}
+  {% set kind = group.get("kind", "text") %}
+  {% if kind == "date" %}
+    <p class="my-3 self-center text-xs text-[var(--jl-text-subtle)]">{{ group.get("label") }}</p>
+  {% else %}
+  <div class="my-2 flex items-start gap-2.5 {% if mine %}justify-end{% endif %}">
+    {% if not mine and show_avatar %}{{ presence_avatar(group.get("name", contact_name), size="sm") }}{% endif %}
+    <div class="flex {% if compact %}max-w-[82%]{% else %}max-w-[66%]{% endif %} flex-col gap-0.5 {% if mine %}items-end{% endif %}">
+      {% if group.get("time") %}<p class="mb-0.5 text-xs text-[var(--jl-text-subtle)]">{% if not mine and show_avatar %}{{ group.get("name", contact_name) }}, {% endif %}{{ group.get("time") }}</p>{% endif %}
+      {% if kind == "call" %}
+        <div class="flex items-center gap-2.5 text-[13px] text-[var(--jl-text)]">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--jl-msg-them)] text-[var(--jl-msg-accent)]">{{ msg_icon("phone", "h-4 w-4") }}</span>
+          <span>{{ group.get("label", "Call ended") }}<span class="block text-xs text-[var(--jl-text-subtle)]">{{ group.get("duration", "") }}</span></span>
+        </div>
+      {% else %}
+        {% for text in group.get("texts", []) %}
+          <p class="w-fit max-w-full rounded-xl px-3 py-2 {% if compact %}text-[13px]{% else %}text-sm{% endif %} text-[var(--jl-text)] {% if mine %}bg-[var(--jl-msg-me)]{% else %}bg-[var(--jl-msg-them)]{% endif %}">{{ text }}</p>
+        {% endfor %}
+        {% if group.get("file") %}
+          {% set file = group.get("file") %}
+          <a href="{{ file.get('href', '#') }}" class="flex w-64 max-w-full items-center gap-3 rounded-xl border border-[var(--jl-msg-line)] bg-[var(--jl-msg-panel)] px-3.5 py-2.5">
+            <span class="inline-flex h-10 w-8 items-center justify-center rounded bg-[#d93a35] text-[10px] font-bold text-white">{{ file.get("type", "FILE") }}</span>
+            <span class="min-w-0 text-sm"><span class="block truncate font-semibold text-[var(--jl-text)]">{{ file.get("name") }}</span><span class="text-xs text-[var(--jl-text-subtle)]">{{ file.get("size", "") }}</span></span>
+          </a>
+        {% endif %}
+      {% endif %}
+      {% if group.get("reaction") %}<span class="-mt-1 ml-2 w-fit rounded-full border border-[var(--jl-msg-line)] bg-[var(--jl-msg-panel)] px-1.5 text-xs">{{ group.get("reaction") }}</span>{% endif %}
+      {% if group.get("seen") %}<p class="mt-0.5 text-[11px] text-[var(--jl-text-subtle)]">Seen</p>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+{%- endmacro %}
+
+{% macro message_composer(action="", method="post", compact=False, placeholder="Type a message") -%}
+  {% set ic = "inline-flex items-center justify-center text-[var(--jl-text-subtle)] hover:text-[var(--jl-text)] " ~ ("h-8 w-8" if compact else "h-9 w-9") %}
+  <form action="{{ action }}" method="{{ method }}" class="flex items-center gap-0.5 bg-[var(--jl-msg-them)] {% if compact %}mx-2.5 mb-3.5 rounded-full px-1 py-0.5{% else %}mx-5 mb-4 rounded-lg px-1.5 py-1{% endif %}">
+    <button type="button" aria-label="Add files and more" class="{{ ic }}">{{ msg_icon("plus") }}</button>
+    <label class="flex-1"><span class="sr-only">Message</span><input name="message" autocomplete="off" placeholder="{{ placeholder }}" class="w-full bg-transparent px-1.5 py-2.5 {% if compact %}text-[13px]{% else %}text-sm{% endif %} text-[var(--jl-text)] outline-none placeholder:text-[var(--jl-text-subtle)]"></label>
+    <button type="button" aria-label="Emoji" class="{{ ic }}">{{ msg_icon("emoji") }}</button>
+    {% if not compact %}
+      <button type="button" aria-label="Send a photo" class="{{ ic }}">{{ msg_icon("image") }}</button>
+      <button type="button" aria-label="Send a contact" class="{{ ic }}">{{ msg_icon("card") }}</button>
+    {% endif %}
+    <button type="button" aria-label="Record a voice message" class="{{ ic }}">{{ msg_icon("mic") }}</button>
+    <button type="submit" aria-label="Send" class="inline-flex {% if compact %}h-8 w-8{% else %}h-9 w-9{% endif %} items-center justify-center text-[var(--jl-msg-accent)]">{{ msg_icon("send") }}</button>
+  </form>
+{%- endmacro %}
+
+{% macro message_thread(messages=[], contact_name="", typing=None, compact=False) -%}
+  <div class="flex min-h-0 flex-1 flex-col overflow-y-auto {% if compact %}px-3 py-2{% else %}px-6 py-2{% endif %}" aria-live="polite">
+    {% for group in messages %}{{ message_group(group, contact_name, show_avatar=not compact, compact=compact) }}{% endfor %}
+  </div>
+  {% if typing %}<p class="{% if compact %}px-3{% else %}px-6{% endif %} pb-1.5 text-xs text-[var(--jl-text-subtle)]">{{ typing }} is typing…</p>{% endif %}
+{%- endmacro %}
+
+{% macro messenger_shell(user, chats=[], favorites=[], contact={}, messages=[], active_chat=None, composer_action="", typing=None, badges={}, app_name="Huddle", height="h-[calc(100vh-2rem)]", class_name="") -%}
+  <div class="jl-messenger overflow-hidden rounded-lg border border-[var(--jl-msg-line)] bg-[var(--jl-msg-panel)] font-[Segoe_UI,system-ui,sans-serif] text-[var(--jl-text)] shadow-xl {{ class_name }}">
+    <div class="flex h-8 items-center justify-between border-b border-[var(--jl-msg-line)] pl-3 text-xs text-[var(--jl-text-subtle)]">
+      <span class="flex items-center gap-1.5 font-semibold text-[var(--jl-text)]"><span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[var(--jl-msg-accent)] text-[10px] font-bold text-white">{{ app_name|first|lower }}</span>{{ app_name }}</span>
+      <span aria-hidden="true" class="flex"><span class="grid h-8 w-11 place-items-center">—</span><span class="grid h-8 w-11 place-items-center">☐</span><span class="grid h-8 w-11 place-items-center">✕</span></span>
+    </div>
+    <div class="grid md:grid-cols-[360px_1fr] {{ height }} min-h-[560px]">
+      {{ messenger_sidebar(user, chats, favorites, active_chat, "chats", "", badges, "hidden md:flex") }}
+      <section aria-label="Conversation with {{ contact.get('name', 'contact') }}" class="flex min-h-0 min-w-0 flex-col bg-[var(--jl-msg-panel)]">
+        {{ conversation_header(contact) }}
+        {{ message_thread(messages, contact.get("name", ""), typing) }}
+        {{ message_composer(composer_action) }}
+      </section>
+    </div>
+  </div>
+{%- endmacro %}
+
+{% macro call_stage(contact, user_name="You", duration="00:00", class_name="") -%}
+  <section aria-label="Call with {{ contact.get('name') }}" class="flex h-[470px] flex-col overflow-hidden rounded-lg bg-[#1f1f1f] text-white {{ class_name }}">
+    <div class="flex items-center gap-2.5 px-4 py-3 text-sm text-neutral-300">
+      <b class="font-semibold text-white">{{ contact.get("name") }}</b>{{ duration }}
+      <span class="ml-auto flex gap-1.5">{{ msg_icon("grid") }}{{ msg_icon("adduser") }}{{ msg_icon("chat") }}</span>
+    </div>
+    <div class="grid flex-1 grid-cols-2 gap-2 px-3">
+      <div class="relative grid place-items-center rounded-lg bg-[#2c3e50] ring-[3px] ring-inset ring-[var(--jl-msg-accent-2)]">
+        {{ presence_avatar(contact.get("name"), size="xl") }}
+        <span class="absolute bottom-2 left-2.5 rounded bg-black/45 px-2 py-0.5 text-xs">{{ contact.get("name") }}</span>
+      </div>
+      <div class="relative grid place-items-center rounded-lg bg-[#33373d]">
+        {{ presence_avatar(user_name, size="xl") }}
+        <span class="absolute bottom-2 left-2.5 rounded bg-black/45 px-2 py-0.5 text-xs">You</span>
+      </div>
+    </div>
+    {{ call_controls() }}
+  </section>
+{%- endmacro %}
+
+{% macro call_controls(compact=False) -%}
+  {% set b = "inline-flex items-center justify-center rounded-full " ~ ("h-11 w-11" if compact else "h-12 w-12") %}
+  <div class="flex flex-wrap justify-center gap-3 px-4 {% if compact %}pb-7 pt-4{% else %}py-3.5{% endif %}">
+    <button type="button" aria-label="Mute" class="{{ b }} bg-white/15">{{ msg_icon("mic") }}</button>
+    <button type="button" aria-label="Turn camera off" class="{{ b }} bg-white/15">{{ msg_icon("video") }}</button>
+    {% if not compact %}<button type="button" aria-label="Share screen" class="{{ b }} bg-white/15">{{ msg_icon("share") }}</button>{% endif %}
+    <button type="button" aria-label="React" class="{{ b }} bg-white/15">{{ msg_icon("heart") }}</button>
+    <button type="button" aria-label="More call options" class="{{ b }} bg-white/15">{{ msg_icon("more") }}</button>
+    <button type="button" aria-label="End call" class="{{ b }} !w-14 bg-[#e3242b]">{{ msg_icon("hangup") }}</button>
+  </div>
+{%- endmacro %}
+
+{% macro incoming_call(caller_name, subtitle="is calling", accept_href="#accept", audio_href="#audio", decline_href="#decline", class_name="") -%}
+  <section aria-label="Incoming call from {{ caller_name }}" class="rounded-lg border border-[var(--jl-msg-line)] bg-[var(--jl-msg-panel)] p-4 text-center {{ class_name }}">
+    <p class="text-xs text-[var(--jl-text-subtle)]">Incoming video call</p>
+    <div class="my-3 flex justify-center">{{ presence_avatar(caller_name, size="xl") }}</div>
+    <p class="text-[17px] font-semibold text-[var(--jl-text)]">{{ caller_name }}</p>
+    <p class="text-xs text-[var(--jl-text-subtle)]">{{ subtitle }}</p>
+    <div class="mt-4 flex justify-center gap-6 text-xs text-[var(--jl-text-subtle)]">
+      <a href="{{ accept_href }}" class="flex flex-col items-center gap-1.5"><span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--jl-msg-accent)] text-white">{{ msg_icon("video") }}</span>Video</a>
+      <a href="{{ audio_href }}" class="flex flex-col items-center gap-1.5"><span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#6bb700] text-white">{{ msg_icon("phone") }}</span>Audio</a>
+      <a href="{{ decline_href }}" class="flex flex-col items-center gap-1.5"><span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#e3242b] text-white">{{ msg_icon("hangup") }}</span>Decline</a>
+    </div>
+  </section>
+{%- endmacro %}
+
+{% macro call_history(calls=[], class_name="") -%}
+  <section aria-label="Recent calls" class="rounded-lg border border-[var(--jl-msg-line)] bg-[var(--jl-msg-panel)] p-4 {{ class_name }}">
+    <h3 class="font-semibold text-[var(--jl-text)]">Calls</h3>
+    <ul class="mt-1">
+      {% for call in calls %}
+        <li class="flex items-center gap-3 py-2">
+          {{ presence_avatar(call.get("name"), size="sm") }}
+          <span class="min-w-0 flex-1">
+            <span class="flex justify-between gap-2 text-sm"><span class="truncate {% if call.get('missed') %}text-[#e3242b]{% else %}text-[var(--jl-text)]{% endif %}">{{ call.get("name") }}</span><span class="shrink-0 text-xs text-[var(--jl-text-subtle)]">{{ call.get("time") }}</span></span>
+            <span class="block truncate text-[13px] text-[var(--jl-text-subtle)]">{{ call.get("detail") }}</span>
+          </span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{%- endmacro %}
+
+{% macro mobile_tab_bar(active_tab="chats", badges={}) -%}
+  <nav aria-label="Messenger sections" class="grid shrink-0 grid-cols-4 border-t border-[var(--jl-msg-line)] bg-[var(--jl-msg-panel)] pb-3 pt-1.5">
+    {{ _tab("chats", "chat", "Chats", active_tab == "chats", badges.get("chats"), "text-[11px]") }}
+    {{ _tab("calls", "phone", "Calls", active_tab == "calls", badges.get("calls"), "text-[11px]") }}
+    {{ _tab("contacts", "people", "Contacts", active_tab == "contacts", badges.get("contacts"), "text-[11px]") }}
+    {{ _tab("notifications", "bell", "Alerts", active_tab == "notifications", badges.get("notifications"), "text-[11px]") }}
+  </nav>
+{%- endmacro %}
+
+{% macro mobile_chat_list(user, chats=[], favorites=[], active_chat=None, new_chat_href="#new-chat", badges={}, class_name="") -%}
+  <div class="relative flex h-full min-h-0 flex-col bg-[var(--jl-msg-panel)] {{ class_name }}">
+    <div class="bg-gradient-to-b from-[var(--jl-msg-wash)] to-[var(--jl-msg-panel)] px-3.5 pb-2.5 pt-1.5">
+      <div class="flex items-center gap-2.5">
+        {{ presence_avatar(user.get("name", "You"), user.get("status", "online"), "sm") }}
+        <label class="flex h-[34px] flex-1 items-center gap-2 rounded-full border border-[var(--jl-msg-line)] bg-[var(--jl-msg-panel)] px-3 text-[13px] text-[var(--jl-text-subtle)]">{{ msg_icon("search", "h-4 w-4") }}<span class="sr-only">Search</span><input type="search" name="q" placeholder="Search" class="w-full bg-transparent text-[var(--jl-text)] outline-none placeholder:text-[var(--jl-text-subtle)]"></label>
+        <button type="button" aria-label="More options" class="inline-flex h-8 w-8 items-center justify-center text-[var(--jl-text-subtle)]">{{ msg_icon("more") }}</button>
+      </div>
+      <h2 class="mt-3 text-[22px] font-semibold text-[var(--jl-text)]">Chats</h2>
+    </div>
+    <div class="min-h-0 flex-1 overflow-y-auto">
+      {% if favorites %}
+        <p class="flex items-center gap-1 px-3.5 pb-0.5 pt-2 text-xs text-[var(--jl-text-subtle)]">{{ msg_icon("star", "h-3.5 w-3.5") }}Favorites</p>
+        {% for chat in favorites %}{{ chat_row(chat, active=(chat.get("id") == active_chat), compact=True) }}{% endfor %}
+        <p class="px-3.5 pb-0.5 pt-2 text-xs text-[var(--jl-text-subtle)]">Recent</p>
+      {% endif %}
+      {% for chat in chats %}{{ chat_row(chat, active=(chat.get("id") == active_chat), compact=True) }}{% endfor %}
+    </div>
+    <a href="{{ new_chat_href }}" aria-label="New chat" class="absolute bottom-[76px] right-[18px] inline-flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[var(--jl-msg-accent)] text-white shadow-lg">{{ msg_icon("edit") }}</a>
+    {{ mobile_tab_bar("chats", badges) }}
+  </div>
+{%- endmacro %}
+
+{% macro mobile_conversation(contact, messages=[], composer_action="", back_href="#chats", typing=None, class_name="") -%}
+  <section aria-label="Conversation with {{ contact.get('name', 'contact') }}" class="flex h-full min-h-0 flex-col bg-[var(--jl-msg-panel)] {{ class_name }}">
+    {{ conversation_header(contact, compact=True, back_href=back_href) }}
+    {{ message_thread(messages, contact.get("name", ""), typing, compact=True) }}
+    {{ message_composer(composer_action, compact=True) }}
+  </section>
+{%- endmacro %}
+
+{% macro mobile_call(contact, duration="00:00", class_name="") -%}
+  <section aria-label="Call with {{ contact.get('name') }}" class="relative flex h-full flex-col bg-gradient-to-b from-[#2b3a4a] to-[#14191f] text-white {{ class_name }}">
+    <div class="absolute right-4 top-4 grid h-[120px] w-[84px] place-items-center rounded-xl bg-[#3a4452] text-[11px] text-neutral-300">You</div>
+    <div class="flex flex-1 flex-col items-center justify-center text-center">
+      <span class="rounded-full ring-4 ring-[var(--jl-msg-accent-2)]">{{ presence_avatar(contact.get("name"), size="xl") }}</span>
+      <p class="mt-4 text-xl font-semibold">{{ contact.get("name") }}</p>
+      <p class="text-[13px] text-slate-400">{{ duration }}</p>
+    </div>
+    {{ call_controls(compact=True) }}
+  </section>
+{%- endmacro %}
+
+{% macro phone_frame(label=None, time="9:41", dark=False, class_name="") -%}
+  <figure class="flex flex-col items-center gap-2 {{ class_name }}">
+    <div class="relative flex h-[620px] w-[300px] flex-col overflow-hidden rounded-[40px] border-[10px] border-[#1c1f24] {% if dark %}bg-[#2b3a4a] text-white{% else %}bg-[var(--jl-msg-panel)] text-[var(--jl-text)]{% endif %} shadow-xl">
+      <span aria-hidden="true" class="absolute left-1/2 top-1.5 z-10 h-[22px] w-[90px] -translate-x-1/2 rounded-xl bg-[#1c1f24]"></span>
+      <div aria-hidden="true" class="flex h-7 shrink-0 items-center justify-between px-6 text-xs font-semibold"><span>{{ time }}</span><span>5G ▮▮▮</span></div>
+      <div class="min-h-0 flex-1">{{ caller() }}</div>
+    </div>
+    {% if label %}<figcaption class="text-sm text-[var(--jl-text-muted)]">{{ label }}</figcaption>{% endif %}
+  </figure>
+{%- endmacro %}

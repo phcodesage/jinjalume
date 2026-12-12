@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "jinjalume/blocks/messenger.html" import messenger_shell, call_stage, incoming_call, call_history %}
+
+{% block title %}Messenger block · Jinjalume{% endblock %}
+{% block main_class %}mx-auto max-w-[1320px] px-4 py-6 sm:px-6{% endblock %}
+
+{% block content %}
+  <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight text-[var(--jl-text)]">Messenger</h1>
+      <p class="mt-1 text-sm text-[var(--jl-text-muted)]">A two-pane chat and calling layout with presence, unread badges, file and call messages, and a composer that posts a normal form.</p>
+    </div>
+    <a href="{{ url_for('messenger_mobile') }}" class="text-sm font-semibold text-[var(--jl-msg-accent)]">View mobile screens →</a>
+  </div>
+
+  {{ messenger_shell(
+      user,
+      chats=chats,
+      favorites=favorites,
+      contact=contact,
+      messages=messages,
+      active_chat="maya",
+      composer_action=url_for("messenger"),
+      typing="Maya",
+      badges=badges,
+      height="h-[700px]"
+  ) }}
+
+  <h2 class="mb-3 mt-10 text-lg font-semibold text-[var(--jl-text)]">Calls</h2>
+  <div class="grid gap-4 lg:grid-cols-[1.7fr_1fr]">
+    {{ call_stage(contact, user_name=user.name, duration="08:41") }}
+    <div class="flex flex-col gap-4">
+      {{ incoming_call("Design team", "Leo is calling") }}
+      {{ call_history(calls) }}
+    </div>
+  </div>
+{% endblock %}
