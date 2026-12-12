@@ -22,7 +22,7 @@ test.describe("landing page", () => {
     await expect(showcase).toContainText("Chats and calls, rendered on the server.");
     await expect(showcase).toContainText("mobile_chat_list");
     await expect(showcase).toContainText("mobile_call");
-    await expect(page.locator('a[href="#messenger"]').first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /See the messenger/ })).toBeVisible();
   });
 
   test("messenger preview switches between light and dark", async ({ page }) => {
